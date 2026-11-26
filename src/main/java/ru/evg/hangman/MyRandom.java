@@ -1,4 +1,4 @@
-package ru.evg;
+package ru.evg.hangman;
 
 public class MyRandom {
     static final int A = 31;

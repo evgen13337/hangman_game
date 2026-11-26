@@ -1,7 +1,4 @@
-package ru.evg;
-
-import java.util.ArrayList;
-import java.util.List;
+package ru.evg.hangman;
 
 public class Words {
     String[] words = {
