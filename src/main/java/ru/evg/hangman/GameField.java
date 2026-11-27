@@ -1,14 +1,15 @@
 package ru.evg.hangman;
 
 public class GameField {
-    char head = '0';
-    char body = '|';
-    char limbsL = '/';
-    char limbsR = '\\';
+    private final char head = '0';
+    private final char body = '|';
+    private final char limbsL = '/';
+    private final char limbsR = '\\';
 
-    char[][] gallows = {
+    private final char[][] gallows = {
             {' ', ' ', ' ', '#', '#', '#', '#', '#'},
             {' ', ' ', ' ', '#', ' ', ' ', ' ', '#'},
+            {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'},
             {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'},
             {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'},
             {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'},
@@ -26,5 +27,21 @@ public class GameField {
 
     public void setGallows(int x, int y, char z) {
         gallows[x][y] = z;
+    }
+
+    public char getHead() {
+        return head;
+    }
+
+    public char getBody() {
+        return body;
+    }
+
+    public char getLimbsL() {
+        return limbsL;
+    }
+
+    public char getLimbsR() {
+        return limbsR;
     }
 }

@@ -5,13 +5,13 @@ public class Main {
         MyRandom myRandom = new MyRandom(0);
         GameField gallows = new GameField();
         gallows.drowGallows();
-        gallows.setGallows(1, 3, gallows.head);
-        gallows.setGallows(2, 3, gallows.body);
-        gallows.setGallows(3, 3, gallows.body);
-        gallows.setGallows(4, 2, gallows.limbsL);
-        gallows.setGallows(4, 4, gallows.limbsR);
-        gallows.setGallows(2, 2, gallows.limbsL);
-        gallows.setGallows(2, 4, gallows.limbsR);
+        gallows.setGallows(2, 3, gallows.getHead());
+        gallows.setGallows(3, 3, gallows.getBody());
+        gallows.setGallows(4, 3, gallows.getBody());
+        gallows.setGallows(5, 2, gallows.getLimbsL());
+        gallows.setGallows(5, 4, gallows.getLimbsR());
+        gallows.setGallows(3, 2, gallows.getLimbsL());
+        gallows.setGallows(3, 4, gallows.getLimbsR());
         gallows.drowGallows();
     }
 }
