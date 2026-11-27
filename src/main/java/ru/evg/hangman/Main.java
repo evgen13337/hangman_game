@@ -1,10 +1,17 @@
 package ru.evg.hangman;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         MyRandom myRandom = new MyRandom(0);
-        System.out.println(myRandom.nextInt());
+        GameField gallows = new GameField();
+        gallows.drowGallows();
+        gallows.setGallows(1, 3, gallows.head);
+        gallows.setGallows(2, 3, gallows.body);
+        gallows.setGallows(3, 3, gallows.body);
+        gallows.setGallows(4, 2, gallows.limbsL);
+        gallows.setGallows(4, 4, gallows.limbsR);
+        gallows.setGallows(2, 2, gallows.limbsL);
+        gallows.setGallows(2, 4, gallows.limbsR);
+        gallows.drowGallows();
     }
 }
