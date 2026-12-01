@@ -11,5 +11,11 @@ public class Main {
         System.out.println(slovo);
         char[] slovo2 = slovo.toCharArray();
         gameLogic.checkLetters(slovo2, 'з');
+        System.out.println(gameLogic.getWord());
+        gameLogic.checkLetters(slovo2, 'в');
+        System.out.println(gameLogic.getWord());
+        System.out.println(gameLogic.getCount());
+        gameLogic.checkLetters(slovo2, 'г');
+        System.out.println(gameLogic.getCount());
     }
 }

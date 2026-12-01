@@ -4,7 +4,7 @@ public class GameLogic {
     GameField  gameField;
     MyRandom myRandom;
     Words words;
-    char[] word;
+    private char[] word = {'_', '_', '_', '_', '_', '_'};
     private int count = 0;
 
     public GameLogic() {
@@ -14,18 +14,28 @@ public class GameLogic {
     }
 
     public String  getRandomWord(int x) {
-        int y = myRandom.nextInt(x);
-        return words.getWords()[y];
+        return words.getWords()[myRandom.nextInt(x)];
     }
 
-    public void checkLetters(char[] word, char x) {
-        char[] slovo = new char[word.length];
-        for (int i = 0; i < word.length; i++) {
-            slovo[i] = '*';
-            if (word[i] == x) {
-                slovo[i] = x;
+    public char[] getWord() {
+        return word;
+    }
+
+    public int getCount() {
+        return count;
+    }
+
+    public void checkLetters(char[] gameWord, char x) {
+        int countErrors = 6;
+        for (int i = 0; i < gameWord.length; i++) {
+            if (gameWord[i] == x) {
+                word[i] = x;
+                countErrors--;
             }
         }
-        System.out.println(slovo);
+        if (countErrors == 6) {
+            count++;
+        }
     }
 }
+
