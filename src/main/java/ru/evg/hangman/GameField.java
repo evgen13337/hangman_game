@@ -6,7 +6,7 @@ public class GameField {
     private final char limbsL = '/';
     private final char limbsR = '\\';
 
-    private final char[][] gallows = {
+    private char[][] gallows = {
             {' ', ' ', ' ', '#', '#', '#', '#', '#'},
             {' ', ' ', ' ', '#', ' ', ' ', ' ', '#'},
             {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'},
@@ -25,10 +25,6 @@ public class GameField {
         }
     }
 
-    public void setGallows(int x, int y, char z) {
-        gallows[x][y] = z;
-    }
-
     public char getHead() {
         return head;
     }
@@ -43,5 +39,13 @@ public class GameField {
 
     public char getLimbsR() {
         return limbsR;
+    }
+
+    public void setGallows(char[][] gallows) {
+        this.gallows = gallows;
+    }
+
+    public char[][] getGallows() {
+        return gallows;
     }
 }

@@ -4,7 +4,7 @@ public class GameLogic {
     GameField  gameField;
     MyRandom myRandom;
     Words words;
-    private char[] word = {'_', '_', '_', '_', '_', '_'};
+    private final char[] word = {'_', '_', '_', '_', '_', '_'};
     private int count = 0;
 
     public GameLogic() {
@@ -25,15 +25,19 @@ public class GameLogic {
         return count;
     }
 
+    public void setGallowsBody(int x, int y, char partOfBody) {
+        gameField.getGallows()[x][y] = partOfBody;
+    }
+
     public void checkLetters(char[] gameWord, char x) {
-        int countErrors = 6;
+        int countErrors = gameWord.length;
         for (int i = 0; i < gameWord.length; i++) {
             if (gameWord[i] == x) {
                 word[i] = x;
                 countErrors--;
             }
         }
-        if (countErrors == 6) {
+        if (countErrors == gameWord.length) {
             count++;
         }
     }
