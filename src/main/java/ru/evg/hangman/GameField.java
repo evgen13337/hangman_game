@@ -41,10 +41,6 @@ public class GameField {
         return limbsR;
     }
 
-    public void setGallows(char[][] gallows) {
-        this.gallows = gallows;
-    }
-
     public char[][] getGallows() {
         return gallows;
     }

@@ -41,5 +41,31 @@ public class GameLogic {
             count++;
         }
     }
+
+    public void addBodyOnGallows() {
+        switch (count) {
+            case 1:
+                setGallowsBody(2, 3, gameField.getHead());
+                break;
+            case 2:
+                setGallowsBody(3, 3, gameField.getBody());
+                setGallowsBody(4, 3, gameField.getBody());
+                break;
+            case 3:
+                setGallowsBody(3, 2, gameField.getLimbsL());
+                break;
+            case 4:
+                setGallowsBody(3, 4, gameField.getLimbsR());
+                break;
+            case 5:
+                setGallowsBody(5, 2, gameField.getLimbsL());
+                break;
+            case 6:
+                setGallowsBody(5, 4, gameField.getLimbsR());
+                break;
+            default:
+                break;
+        }
+    }
 }
 
