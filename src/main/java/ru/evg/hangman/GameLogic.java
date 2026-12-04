@@ -4,7 +4,9 @@ public class GameLogic {
     GameField  gameField;
     MyRandom myRandom;
     Words words;
-    private final char[] word = {'_', '_', '_', '_', '_', '_'};
+    UserInput userInput;
+    private final char[] secretWord = {'_', '_', '_', '_', '_', '_'};
+    private char[] word;
     private int count = 0;
 
     public GameLogic() {
@@ -13,8 +15,13 @@ public class GameLogic {
         words = new Words();
     }
 
-    public String  getRandomWord(int x) {
-        return words.getWords()[myRandom.nextInt(x)];
+    public char[] getRandomWord(int x) {
+        word = words.getWords()[myRandom.nextInt(x)].toCharArray();
+        return word;
+    }
+
+    public char[] getSecretWord() {
+        return secretWord;
     }
 
     public char[] getWord() {
@@ -29,17 +36,19 @@ public class GameLogic {
         gameField.getGallows()[x][y] = partOfBody;
     }
 
-    public void checkLetters(char[] gameWord, char x) {
+    public boolean checkLetter(char[] gameWord, char x) {
         int countErrors = gameWord.length;
         for (int i = 0; i < gameWord.length; i++) {
             if (gameWord[i] == x) {
-                word[i] = x;
+                secretWord[i] = x;
                 countErrors--;
             }
         }
         if (countErrors == gameWord.length) {
             count++;
+            return false;
         }
+        return true;
     }
 
     public void addBodyOnGallows() {
@@ -66,6 +75,9 @@ public class GameLogic {
             default:
                 break;
         }
+    }
+
+    public void processAnswer() {
     }
 }
 

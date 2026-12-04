@@ -5,20 +5,20 @@ public class Main {
 
     public static void main(String[] args) {
         gameLogic.gameField.drowGallows();
-        String slovo = gameLogic.getRandomWord(2);
+        char[] slovo = gameLogic.getRandomWord(2);
         System.out.println(slovo);
-        char[] slovo2 = slovo.toCharArray();
-        System.out.println(gameLogic.getWord());
-        gameLogic.checkLetters(slovo2, 'з');
-        gameLogic.checkLetters(slovo2, 'в');
+        System.out.println(gameLogic.getSecretWord());
+        gameLogic.checkLetter(slovo, 'з');
+        gameLogic.checkLetter(slovo, 'в');
         gameLogic.addBodyOnGallows();
-        gameLogic.checkLetters(slovo2, 'г');
+        gameLogic.checkLetter(slovo, 'г');
         gameLogic.addBodyOnGallows();
-        gameLogic.checkLetters(slovo2, 'г');
+        gameLogic.checkLetter(slovo, 'г');
         gameLogic.addBodyOnGallows();
-        System.out.println(gameLogic.getWord());
+        System.out.println(gameLogic.getSecretWord());
         System.out.println(gameLogic.getCount());
         gameLogic.gameField.drowGallows();
-
+        System.out.println(gameLogic.getWord());
+        System.out.println(gameLogic.getSecretWord());
     }
 }
