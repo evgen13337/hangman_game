@@ -36,15 +36,15 @@ public class GameLogic {
         gameField.getGallows()[x][y] = partOfBody;
     }
 
-    public boolean checkLetter(char[] gameWord, char x) {
-        int countErrors = gameWord.length;
-        for (int i = 0; i < gameWord.length; i++) {
-            if (gameWord[i] == x) {
+    public boolean checkLetter(char x) {
+        int countErrors = word.length;
+        for (int i = 0; i < word.length; i++) {
+            if (word[i] == x) {
                 secretWord[i] = x;
                 countErrors--;
             }
         }
-        if (countErrors == gameWord.length) {
+        if (countErrors == word.length) {
             count++;
             return false;
         }
@@ -75,9 +75,6 @@ public class GameLogic {
             default:
                 break;
         }
-    }
-
-    public void processAnswer() {
     }
 }
 
