@@ -6,7 +6,7 @@ public class GameField {
     private final char limbsL = '/';
     private final char limbsR = '\\';
 
-    private char[][] gallows = {
+    private final char[][] gallows = {
             {' ', ' ', ' ', '#', '#', '#', '#', '#'},
             {' ', ' ', ' ', '#', ' ', ' ', ' ', '#'},
             {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'},

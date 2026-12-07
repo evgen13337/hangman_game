@@ -7,7 +7,7 @@ public class GameLogic {
     UserInput userInput;
     private final char[] secretWord = {'_', '_', '_', '_', '_', '_'};
     private char[] word;
-    private int count = 0;
+    private int countErrors = 0;
 
     public GameLogic() {
         gameField = new GameField();
@@ -28,8 +28,8 @@ public class GameLogic {
         return word;
     }
 
-    public int getCount() {
-        return count;
+    public int getCountErrors() {
+        return countErrors;
     }
 
     public void setGallowsBody(int x, int y, char partOfBody) {
@@ -37,22 +37,22 @@ public class GameLogic {
     }
 
     public boolean checkLetter(char x) {
-        int countErrors = word.length;
+        int count = word.length;
         for (int i = 0; i < word.length; i++) {
             if (word[i] == x) {
                 secretWord[i] = x;
-                countErrors--;
+                count--;
             }
         }
-        if (countErrors == word.length) {
-            count++;
+        if (count == word.length) {
+            countErrors++;
             return false;
         }
         return true;
     }
 
     public void addBodyOnGallows() {
-        switch (count) {
+        switch (countErrors) {
             case 1:
                 setGallowsBody(2, 3, gameField.getHead());
                 break;
