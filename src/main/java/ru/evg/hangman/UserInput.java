@@ -7,7 +7,7 @@ public class UserInput {
 
     public boolean validateInputNumber(int x) {
         if (x > 30 || x <= 0) {
-            System.out.println("Не вернный ввод ");
+            System.out.println("Не вернный ввод. Введите число от 1 до 30 ");
             return false;
         }
         return true;

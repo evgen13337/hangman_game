@@ -11,8 +11,8 @@ public class StartGame {
 
     public static void main(String[] args) {
         gameLogic.gameField.drowGallows();
-        number = userInput.scanner.nextInt();
         while (valid) {
+            number = userInput.scanner.nextInt();
             word = gameLogic.getRandomWord(number);
             boolean statusValidation = userInput.validateInputNumber(number);
             valid = !statusValidation;
@@ -22,10 +22,7 @@ public class StartGame {
         while (gameLogic.getCountErrors() < gameLogic.getWord().length && !Arrays.equals(gameLogic.getSecretWord(), gameLogic.getWord())) {
             char letter = userInput.scanner.next().charAt(0);
             if (!gameLogic.checkLetter(letter)) {
-                System.out.println("Нет такой буквы");
                 gameLogic.addBodyOnGallows();
-            } else {
-                System.out.println("Есть такая буква");
             }
             System.out.println("Ошибок :  " + gameLogic.getCountErrors());
             gameLogic.gameField.drowGallows();

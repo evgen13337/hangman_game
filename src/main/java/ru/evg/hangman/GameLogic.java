@@ -1,5 +1,7 @@
 package ru.evg.hangman;
 
+import java.util.Arrays;
+
 public class GameLogic {
     GameField  gameField;
     MyRandom myRandom;
@@ -42,10 +44,12 @@ public class GameLogic {
             if (word[i] == x) {
                 secretWord[i] = x;
                 count--;
+                System.out.println("Есть такая буква");
             }
         }
         if (count == word.length) {
             countErrors++;
+            System.out.println("Нет такой буквы");
             return false;
         }
         return true;
@@ -75,6 +79,16 @@ public class GameLogic {
             default:
                 break;
         }
+    }
+
+    public boolean checkWinner() {
+        if (getCountErrors() < 6) {
+            System.out.println("Вы победили.");
+        } else {
+            System.out.println("Вы проиграли. Загаданное слово : " + Arrays.toString(getWord()));
+            return false;
+        }
+        return true;
     }
 }
 
