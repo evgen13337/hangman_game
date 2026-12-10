@@ -16,7 +16,7 @@ public class GameField {
             {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'}
     };
 
-    public void drowGallows() {
+    public void drawGallows() {
         for (int i = 0; i < gallows.length; i++) {
             for (int j = 0; j < gallows[i].length; j++) {
                 System.out.print(gallows[i][j]);

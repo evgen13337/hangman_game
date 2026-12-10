@@ -17,9 +17,8 @@ public class GameLogic {
         words = new Words();
     }
 
-    public char[] getRandomWord(int x) {
+    public void selectRandomWord(int x) {
         word = words.getWords()[myRandom.nextInt(x)].toCharArray();
-        return word;
     }
 
     public char[] getSecretWord() {
