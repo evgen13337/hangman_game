@@ -4,12 +4,13 @@ import java.util.Arrays;
 import java.util.Locale;
 
 public class StartGame {
-    static UserInput userInput = new UserInput();
-    static GameLogic gameLogic = new GameLogic();
-    static int number = 0;
-    static boolean valid = true;
 
     public static void main(String[] args) {
+        UserInput userInput = new UserInput();
+        GameLogic gameLogic = new GameLogic();
+        int number = 0;
+        boolean valid = true;
+
         gameLogic.gameField.drawGallows();
         while (valid) {
             System.out.println("Введите цифру чтобы выбралось слово");
@@ -22,10 +23,12 @@ public class StartGame {
         }
         System.out.println(gameLogic.getSecretWord());
         gameLogic.gameField.drawGallows();
-        while (gameLogic.getCountErrors() < gameLogic.getWord().length && !Arrays.equals(gameLogic.getSecretWord(), gameLogic.getWord())) {
+        while (gameLogic.getCountErrors() < 6 && !Arrays.equals(gameLogic.getSecretWord(), gameLogic.getWord())) {
             char letter = userInput.scanner.next().toLowerCase(Locale.ROOT).charAt(0);
-            if (!gameLogic.checkLetter(letter)) {
-                gameLogic.addBodyOnGallows();
+            if (gameLogic.checkUsedLetter(letter)) {
+                if (!gameLogic.checkLetter(letter)) {
+                    gameLogic.addBodyOnGallows();
+                }
             }
             System.out.println("Ошибок :  " + gameLogic.getCountErrors());
             gameLogic.gameField.drawGallows();

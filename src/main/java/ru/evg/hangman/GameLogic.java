@@ -10,6 +10,8 @@ public class GameLogic {
     private final char[] secretWord = {'_', '_', '_', '_', '_', '_'};
     private char[] word;
     private int countErrors = 0;
+    private char[] usedLetters = new char[11];
+    private int usedLettersIndex;
 
     public GameLogic() {
         gameField = new GameField();
@@ -37,11 +39,11 @@ public class GameLogic {
         gameField.getGallows()[x][y] = partOfBody;
     }
 
-    public boolean checkLetter(char x) {
+    public boolean checkLetter(char letter) {
         int count = word.length;
         for (int i = 0; i < word.length; i++) {
-            if (word[i] == x) {
-                secretWord[i] = x;
+            if (word[i] == letter) {
+                secretWord[i] = letter;
                 count--;
                 System.out.println("Есть такая буква");
             }
@@ -50,6 +52,23 @@ public class GameLogic {
             countErrors++;
             System.out.println("Нет такой буквы");
             return false;
+        }
+        return true;
+    }
+
+    public boolean checkUsedLetter(char letter) {
+        for (int i = 0; i < usedLettersIndex; i++) {
+            if (usedLetters[i] == letter) {
+                System.out.println("Вы вводили уже эту букву");
+                return false;
+            }
+        }
+        usedLetters[usedLettersIndex] = letter;
+        usedLettersIndex++;
+        System.out.println("Буквы которые вы уже вводили ");
+        for (int i = 0; i < usedLettersIndex; i++) {
+            System.out.print(usedLetters[i] + " ");
+            System.out.println();
         }
         return true;
     }
