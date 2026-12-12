@@ -4,9 +4,9 @@ import java.util.Arrays;
 
 public class GameLogic {
     GameField  gameField;
-    MyRandom myRandom;
-    Words words;
-    UserInput userInput;
+    private MyRandom myRandom;
+    private Words words;
+    private UserInput userInput;
     private final char[] secretWord = {'_', '_', '_', '_', '_', '_'};
     private char[] word;
     private int countErrors = 0;
@@ -100,13 +100,11 @@ public class GameLogic {
     }
 
     public boolean checkWinner() {
-        if (getCountErrors() < 6) {
+        if (getCountErrors() < 6 && !Arrays.equals(getSecretWord(), getWord())) {
             System.out.println("Вы победили.");
-        } else {
-            System.out.println("Вы проиграли. Загаданное слово : " + Arrays.toString(getWord()));
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
 }
 

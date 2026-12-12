@@ -23,7 +23,8 @@ public class StartGame {
         }
         System.out.println(gameLogic.getSecretWord());
         gameLogic.gameField.drawGallows();
-        while (gameLogic.getCountErrors() < 6 && !Arrays.equals(gameLogic.getSecretWord(), gameLogic.getWord())) {
+        boolean qeq = true;
+        while (qeq) {
             char letter = userInput.scanner.next().toLowerCase(Locale.ROOT).charAt(0);
             if (gameLogic.checkUsedLetter(letter)) {
                 if (!gameLogic.checkLetter(letter)) {
@@ -33,11 +34,7 @@ public class StartGame {
             System.out.println("Ошибок :  " + gameLogic.getCountErrors());
             gameLogic.gameField.drawGallows();
             System.out.println(gameLogic.getSecretWord());
-        }
-        if (gameLogic.getCountErrors() < 6) {
-            System.out.println("Вы победили.");
-        } else {
-            System.out.println("Вы проиграли. Загаданное слово : " + Arrays.toString(gameLogic.getWord()));
+            qeq = gameLogic.checkWinner();
         }
     }
 }
