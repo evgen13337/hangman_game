@@ -68,8 +68,8 @@ public class GameLogic {
         System.out.println("Буквы которые вы уже вводили ");
         for (int i = 0; i < usedLettersIndex; i++) {
             System.out.print(usedLetters[i] + " ");
-            System.out.println();
         }
+        System.out.println();
         return true;
     }
 
@@ -100,9 +100,12 @@ public class GameLogic {
     }
 
     public boolean checkWinner() {
-        if (getCountErrors() < 6 && !Arrays.equals(getSecretWord(), getWord())) {
-            System.out.println("Вы победили.");
+        if (Arrays.equals(getSecretWord(), getWord())) {
+            System.out.println("Вы победили. Загаданное слого : " + Arrays.toString(getWord()));
             return true;
+        }
+        if (getCountErrors() == 6) {
+            System.out.println("Вы проиграли. Загаданное слого : " + Arrays.toString(getWord()));
         }
         return false;
     }

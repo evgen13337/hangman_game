@@ -34,7 +34,7 @@ public class StartGame {
             System.out.println("Ошибок :  " + gameLogic.getCountErrors());
             gameLogic.gameField.drawGallows();
             System.out.println(gameLogic.getSecretWord());
-            qeq = gameLogic.checkWinner();
+            qeq = !gameLogic.checkWinner();
         }
     }
 }
