@@ -101,13 +101,17 @@ public class GameLogic {
 
     public boolean checkWinner() {
         if (Arrays.equals(getSecretWord(), getWord())) {
-            System.out.println("Вы победили. Загаданное слого : " + Arrays.toString(getWord()));
+            System.out.println("Вы победили. Загаданное слово : " + Arrays.toString(getWord()));
             return true;
         }
         if (getCountErrors() == 6) {
-            System.out.println("Вы проиграли. Загаданное слого : " + Arrays.toString(getWord()));
+            System.out.println("Вы проиграли. Загаданное слово : " + Arrays.toString(getWord()));
         }
         return false;
+    }
+
+    public boolean playAgain() {
+        return true;
     }
 }
 
