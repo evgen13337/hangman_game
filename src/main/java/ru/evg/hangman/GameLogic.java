@@ -110,7 +110,10 @@ public class GameLogic {
         return false;
     }
 
-    public boolean playAgain() {
+    public boolean playAgain(int x) {
+        System.out.println("Вы хотите сыграть еще? ");
+        System.out.println("Нажмите 1, для игры снова.");
+        System.out.println("Нажмите 2, для выхода из игры.");
         return true;
     }
 }
