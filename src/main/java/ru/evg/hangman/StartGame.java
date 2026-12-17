@@ -36,10 +36,10 @@ public class StartGame {
                 System.out.println(gameLogic.getSecretWord());
                 qeq = !gameLogic.checkWinner();
             }
+            System.out.println("Вы хотите сыграть еще? ");
+            System.out.println("Нажмите 1, для игры снова.");
+            System.out.println("Нажмите 2, для выхода из игры.");
+            valid2 = gameLogic.playAgain(userInput.scanner.nextInt());
         }
-        System.out.println("Вы хотите сыграть еще? ");
-        System.out.println("Нажмите 1, для игры снова.");
-        System.out.println("Нажмите 2, для выхода из игры.");
-        valid2 = gameLogic.playAgain(userInput.scanner.nextInt());
     }
 }
