@@ -10,8 +10,8 @@ public class GameLogic {
     private final char[] secretWord = {'_', '_', '_', '_', '_', '_'};
     private char[] word;
     private int countErrors = 0;
-    private char[] usedLetters = new char[11];
-    private int usedLettersIndex;
+    private final char[] usedLetters = new char[11];
+    private int usedLettersIndex = 0;
 
     public GameLogic() {
         gameField = new GameField();
@@ -65,7 +65,7 @@ public class GameLogic {
         }
         usedLetters[usedLettersIndex] = letter;
         usedLettersIndex++;
-        System.out.println("Буквы которые вы уже вводили ");
+        System.out.println("Буквы которые вы уже вводили - ");
         for (int i = 0; i < usedLettersIndex; i++) {
             System.out.print(usedLetters[i] + " ");
         }

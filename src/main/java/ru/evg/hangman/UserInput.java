@@ -14,7 +14,10 @@ public class UserInput {
     }
 
     public boolean validateInputLetter(char a) {
-        return true;
+        if (a >= 'а' && a <= 'я') {
+            return true;
+        }
+        System.out.println("Не верный ввод. Введите букву русскую букву");
+        return false;
     }
-
 }

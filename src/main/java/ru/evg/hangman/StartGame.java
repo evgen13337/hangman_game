@@ -5,11 +5,11 @@ import java.util.Locale;
 public class StartGame {
 
     public static void main(String[] args) {
+        UserInput userInput = new UserInput();
         int number = 0;
         boolean valid = true;
         while (valid) {
             boolean valid2 = true;
-            UserInput userInput = new UserInput();
             GameLogic gameLogic = new GameLogic();
             gameLogic.gameField.drawGallows();
             while (valid2) {
@@ -27,7 +27,7 @@ public class StartGame {
             while (statusLetter) {
                 System.out.println("Введите букву: ");
                 char letter = userInput.scanner.next().toLowerCase(Locale.ROOT).charAt(0);
-                if (gameLogic.checkUsedLetter(letter)) {
+                if (userInput.validateInputLetter(letter) && gameLogic.checkUsedLetter(letter)) {
                     if (!gameLogic.checkLetter(letter)) {
                         gameLogic.addBodyOnGallows();
                     }
