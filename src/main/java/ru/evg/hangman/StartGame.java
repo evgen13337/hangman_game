@@ -23,8 +23,8 @@ public class StartGame {
             }
             System.out.println(gameLogic.getSecretWord());
             gameLogic.gameField.drawGallows();
-            boolean statusLetter = true;
-            while (statusLetter) {
+            boolean checkWinner = true;
+            while (checkWinner) {
                 System.out.println("Введите букву: ");
                 char letter = userInput.scanner.next().toLowerCase(Locale.ROOT).charAt(0);
                 if (userInput.validateInputLetter(letter) && gameLogic.checkUsedLetter(letter)) {
@@ -35,11 +35,9 @@ public class StartGame {
                 System.out.println("Ошибок :  " + gameLogic.getCountErrors());
                 gameLogic.gameField.drawGallows();
                 System.out.println(gameLogic.getSecretWord());
-                statusLetter = !gameLogic.checkWinner();
+                checkWinner = !gameLogic.checkWinner();
             }
-            System.out.println("Вы хотите сыграть еще? ");
-            System.out.println("Нажмите 1, для игры снова.");
-            System.out.println("Нажмите 2, для выхода из игры.");
+            gameLogic.askPlayer();
             valid = gameLogic.playAgain(userInput.scanner.nextInt());
         }
     }

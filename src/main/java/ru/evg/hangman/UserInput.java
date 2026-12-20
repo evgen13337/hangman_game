@@ -17,7 +17,7 @@ public class UserInput {
         if (a >= 'а' && a <= 'я') {
             return true;
         }
-        System.out.println("Не верный ввод. Введите букву русскую букву");
+        System.out.println("Не верный ввод. Введите  русскую букву");
         return false;
     }
 }
